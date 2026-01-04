@@ -2,6 +2,7 @@ import { User, KeyRound, ChevronRight } from "lucide-react";
 
 import type { ReactNode } from "react";
 import NotificationSettingsCard from "./NotificationSettingsCard";
+import { supabase } from "../../lib/supbaseClient";
 
 type SettingItemProps = {
   icon: ReactNode;
@@ -54,6 +55,19 @@ function MyPage() {
       </div>
       {/* 개인정보 수정 */}
       <div className="flex flex-col divide-y divide-gray-100 bg-white rounded-2xl">
+        <SettingItem
+          icon={<User size={18} />}
+          title="로그아웃"
+          onClick={async () => {
+            const { error } = await supabase.auth.signOut();
+            if (error) {
+              console.error("로그아웃 실패:", error.message);
+            } else {
+              window.location.href = "/auth";
+            }
+          }}
+        />
+
         <SettingItem
           icon={<User size={18} />}
           title="닉네임 수정"
